@@ -26,8 +26,26 @@ def generate_account_data():
     weight = random.randint(40, 120) # dalam kg
     height = random.randint(140, 200) # dalam cm
     
-    activities = ["Sangat jarang olahraga", "Jarang olahraga", "Cukup olahraga", "Sering olahraga", "Sangat sering olahraga"]
+    # 1. Tujuan Utama
+    tujuan_utama_list = ["Menurunkan Berat Badan", "Tetap Bugar", "Menjadi Lebih kuat", "Meningkatkan Massa Otot"]
+    tujuan_utama = random.choice(tujuan_utama_list)
+    
+    # 2. Level Aktivitas
+    activities = ["Jarang Olahraga", "Aktivitas Ringan", "Aktivitas Sedang", "Aktivitas Berat", "Sangat Aktif"]
     activity = random.choice(activities)
+    
+    # 3. Jadwal Latihan
+    hari_list = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+    hari = random.choice(hari_list)
+    
+    program_list = ["Full Body Strength", "Fat Burn Cardio", "HIIT Cardio", "Yoga Flexibility", "ABS Shredder"]
+    program = random.choice(program_list)
+    
+    jam_list = ["06:00", "06:30", "07:00", "07:30", "08:00", "16:00", "16:30", "17:00"]
+    jam = random.choice(jam_list)
+    
+    durasi_list = ["15 Min", "30 Min", "45 Min", "60 Min"]
+    durasi = random.choice(durasi_list)
     
     account_data = {
         "email": email,
@@ -36,7 +54,12 @@ def generate_account_data():
         "gender": gender,
         "weight": weight,
         "height": height,
-        "activity": activity
+        "tujuan_utama": tujuan_utama,
+        "activity": activity,
+        "jadwal_hari": hari,
+        "jadwal_program": program,
+        "jadwal_jam": jam,
+        "jadwal_durasi": durasi
     }
     
     return account_data
@@ -75,7 +98,10 @@ if __name__ == '__main__':
         print(f"Kelamin  : {data['gender']}")
         print(f"Berat    : {data['weight']} kg")
         print(f"Tinggi   : {data['height']} cm")
+        print(f"Tujuan   : {data['tujuan_utama']}")
         print(f"Aktivitas: {data['activity']}")
+        print(f"Jadwal   : Hari {data['jadwal_hari']}, Pukul {data['jadwal_jam']} ({data['jadwal_durasi']})")
+        print(f"Program  : {data['jadwal_program']}")
         print("-" * 30)
         
         # Panggil fungsi registrasi ke API
